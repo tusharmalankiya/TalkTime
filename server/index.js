@@ -54,14 +54,24 @@ app.use(express.json());
 app.use('/assets', express.static(path.join(__dirname, 'assets')));
 
 // app.use("/assets", express.static("public"));
+// Serve React frontend
+app.use(express.static(
+  path.join(__dirname, "../client/build")
+));
 app.use(cookieParser());
 
 //routes
 app.use("/api", commonRoutes);
 app.use("/api/auth", authRoutes);
-app.get("*", (req, res)=>{
-    res.status(404).json({message:"not found"});
-  })
+//app.get("*", (req, res)=>{
+//    res.status(404).json({message:"not found"});
+//  })
+// React Router fallback
+app.get("*", (req, res) => {
+  res.sendFile(
+    path.join(__dirname, "../client/build/index.html")
+  );
+});
 //******************************* */
 
 // create static assets from react code for production only
